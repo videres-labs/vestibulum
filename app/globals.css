@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+/* The palette atrium's homepage had: cream grounds, warm ink, one gold. */
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  --color-cream: #F7F5EF;
+  --color-paper: #FDFCF8;
+  --color-line: #E0DACC;
+  --color-ink: #1c1917;
+  --color-ink-soft: #57534e;
+  --color-muted: #78716c;
+  --color-faint: #857e78;
+  --color-gold: #C49A3C;
+  --color-gold-dark: #8A6A28;
+  --color-night: #131210;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A changelog entry's Markdown. */
+.prose-entry p {
+  margin: 0 0 0.75rem;
+}
+.prose-entry ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+  list-style: none;
+}
+.prose-entry li {
+  position: relative;
+  margin-bottom: 0.4rem;
+}
+.prose-entry li::before {
+  content: "→";
+  position: absolute;
+  left: -1.1rem;
+  color: var(--color-gold);
+  font-size: 0.8em;
+  top: 0.15em;
+}
+.prose-entry a {
+  color: var(--color-gold-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-entry code {
+  font-size: 0.9em;
+  background: rgba(28, 25, 23, 0.06);
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+}
+.prose-entry strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.prose-entry > :last-child {
+  margin-bottom: 0;
+}

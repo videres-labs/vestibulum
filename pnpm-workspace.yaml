@@ -1,0 +1,7 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+# The lint rules eslint-config-next 16.2 was written against (as in atrium).
+overrides:
+  eslint-plugin-react-hooks: 7.0.1

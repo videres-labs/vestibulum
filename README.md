@@ -1,0 +1,35 @@
+# vestibulum
+
+PortfoliAI's public homepage (the *vestibulum*, the entrance before a Roman house's atrium):
+what the platform does, how to install it, its principles, the roadmap, the changelog, and the
+links to GitHub and Discord. The app itself, login included, is atrium; installing the platform
+is forum's `deploy/`.
+
+A [Next.js](https://nextjs.org) static site (`output: "export"`): `next build` writes plain HTML
+to `out/`, deployed on Vercel. Nothing runs on a server.
+
+## Develop
+
+```sh
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # the site in out/
+```
+
+## Editing the content
+
+| What | Where |
+| --- | --- |
+| A changelog entry | a new file in [`content/changelog/`](content/changelog), `YYYY-MM-DD-slug.md`, with `title`, `date` and optional `tags` in its front matter and Markdown below. The homepage shows the latest three; `/changelog` shows all of them. |
+| The roadmap | [`content/roadmap.ts`](content/roadmap.ts): the Today, Next and Later stages and their items. |
+| The links (GitHub, Discord, install guide) | [`lib/site.ts`](lib/site.ts). The Discord buttons appear once `DISCORD_URL` is set. |
+| The sections' text | [`components/sections.tsx`](components/sections.tsx). |
+
+## Deploy
+
+On Vercel, import the repository with the Next.js preset; no settings to change. Set
+`NEXT_PUBLIC_SITE_URL` to the domain the site is served from (default `https://portfoliai.online`).
+
+## License
+
+Apache License 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright 2026 Matteo Piacentini.
