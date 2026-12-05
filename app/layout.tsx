@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const SITE_TITLE = "PortfoliAI: All of Your Wealth, Understood";
+const SITE_TITLE = "Videres: All of Your Wealth, Understood";
 const SITE_DESCRIPTION =
   "Open-source, self-hosted wealth tracking: investment portfolios, bank accounts and property in one place, analysed with professional tools, with an AI assistant that only quotes your real figures.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: "%s | PortfoliAI" },
+  title: { default: SITE_TITLE, template: "%s | Videres" },
   description: SITE_DESCRIPTION,
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: "/",
-    siteName: "PortfoliAI",
+    siteName: "Videres",
     locale: "en_US",
     type: "website",
   },

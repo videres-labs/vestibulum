@@ -197,7 +197,7 @@ export function Install() {
         <Eyebrow>Run it yourself</Eyebrow>
         <Heading>Your machine,<br />your data.</Heading>
         <p className="mt-3 mb-14 text-[14px] font-light max-w-lg text-muted">
-          There is no hosted service to sign up to. You install PortfoliAI with Docker on a
+          There is no hosted service to sign up to. You install Videres with Docker on a
           computer or a server of your own, and your records stay in your database.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -224,7 +224,7 @@ export function Install() {
 
 const PRINCIPLES = [
   { title: "Numbers from your data only", body: "Every figure the assistant quotes comes from a tool reading your records. The model never adds, converts or estimates a number itself." },
-  { title: "Analysis, never advice", body: "PortfoliAI tells you what is happening. What to do about it is yours, or your advisor's. Ask it what to buy and it points you to a licensed professional." },
+  { title: "Analysis, never advice", body: "Videres tells you what is happening. What to do about it is yours, or your advisor's. Ask it what to buy and it points you to a licensed professional." },
   { title: "A source on every fact", body: "Instrument profiles cite ESMA, the SEC, issuer documents and Wikipedia field by field. Market statistics show the method they were computed with." },
   { title: "Read-only access to your bank", body: "Open banking under PSD2, with a consent you renew. Only the last four digits of your IBAN are kept. Nothing is ever moved or paid from here." },
   { title: "Your data stays yours", body: "It lives on your machine. No account with us, no sale of data, no advertising. Delete an account and every service erases what it holds." },
@@ -353,7 +353,7 @@ export function Community() {
       icon: GitHubIcon,
       title: "GitHub",
       body: "The code of every service, the web app and the mobile app. Issues, discussions and releases live there.",
-      cta: "portfoliai-labs",
+      cta: "videres-labs",
       href: GITHUB_ORG_URL,
     },
     ...(DISCORD_URL

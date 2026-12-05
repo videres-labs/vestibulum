@@ -25,7 +25,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       <span className="w-7 h-7 flex items-center justify-center rounded-sm bg-ink">
         <BarChart3 className="w-3.5 h-3.5 stroke-gold" strokeWidth={2} />
       </span>
-      <span className={`font-display text-[20px] font-bold tracking-tight ${light ? "text-white" : "text-ink"}`}>PortfoliAI</span>
+      <span className={`font-display text-[20px] font-bold tracking-tight ${light ? "text-white" : "text-ink"}`}>Videres</span>
     </span>
   );
 }

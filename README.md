@@ -1,6 +1,6 @@
 # vestibulum
 
-PortfoliAI's public homepage (the *vestibulum*, the entrance before a Roman house's atrium):
+Videres's public homepage (the *vestibulum*, the entrance before a Roman house's atrium):
 what the platform does, how to install it, its principles, the roadmap, the changelog, and the
 links to GitHub and Discord. The app itself, login included, is atrium; installing the platform
 is forum's `deploy/`.
