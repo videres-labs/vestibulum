@@ -63,7 +63,7 @@ export function Footer() {
       </div>
       <div className="max-w-6xl mx-auto px-4 md:px-6 mt-8 pt-6 border-t border-white/5 flex flex-col gap-3">
         <p className="text-[11px] uppercase tracking-wider text-white/30">
-          © {new Date().getFullYear()} Matteo Piacentini · Open source under the Apache License 2.0
+          © {new Date().getFullYear()} Matteo Piacentini · Open source under the GNU AGPL v3
         </p>
         <p className="text-[11px] leading-relaxed text-white/30">
           Videres&apos;s dashboards, insights, assistant and reports include narrative analysis

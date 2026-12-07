@@ -228,7 +228,7 @@ const PRINCIPLES = [
   { title: "A source on every fact", body: "Instrument profiles cite ESMA, the SEC, issuer documents and Wikipedia field by field. Market statistics show the method they were computed with." },
   { title: "Read-only access to your bank", body: "Open banking under PSD2, with a consent you renew. Only the last four digits of your IBAN are kept. Nothing is ever moved or paid from here." },
   { title: "Your data stays yours", body: "It lives on your machine. No account with us, no sale of data, no advertising. Delete an account and every service erases what it holds." },
-  { title: "Open to read and change", body: "Every line is published under the Apache License 2.0. Read how a figure is computed, run it, change it, and send the change back." },
+  { title: "Open to read and change", body: "Every line is published under the GNU AGPL v3. Read how a figure is computed, run it, change it, and send the change back." },
 ];
 
 export function Principles() {
