@@ -14,7 +14,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#e7e5e0] bg-[rgba(250,248,242,0.94)] backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 md:px-10 py-4 flex justify-between items-center gap-4">
-        <Link href="/" aria-label="PortfoliAI home">
+        <Link href="/" aria-label="Videres home">
           <Logo />
         </Link>
 
@@ -66,7 +66,7 @@ export function Footer() {
           © {new Date().getFullYear()} Matteo Piacentini · Open source under the GNU AGPL v3
         </p>
         <p className="text-[11px] leading-relaxed text-white/30">
-          PortfoliAI&apos;s dashboards, insights, assistant and reports include narrative analysis
+          Videres&apos;s dashboards, insights, assistant and reports include narrative analysis
           produced by an AI model and are provided for informational and educational purposes
           only. Tax figures are estimates, not a tax return. Backtests and projections are
           simulations, net of trading costs only. Nothing on this site or in the software
