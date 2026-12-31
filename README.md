@@ -22,8 +22,9 @@ pnpm build      # the site in out/
 | --- | --- |
 | A changelog entry | a new file in [`content/changelog/`](content/changelog), `YYYY-MM-DD-slug.md`, with `title`, `date` and optional `tags` in its front matter and Markdown below. The homepage shows the latest three; `/changelog` shows all of them. |
 | The roadmap | [`content/roadmap.ts`](content/roadmap.ts): the Today, Next and Later stages and their items. |
-| The links (GitHub, Discord, install guide) | [`lib/site.ts`](lib/site.ts). The Discord buttons appear once `DISCORD_URL` is set. |
-| The sections' text | [`components/sections.tsx`](components/sections.tsx). |
+| The links (GitHub, Discord, install guide, the app's releases) | [`lib/site.ts`](lib/site.ts). The Discord buttons appear once `DISCORD_URL` is set, the app's download once `APP_DOWNLOAD_URL` is ("Coming soon" until then). |
+| The sections' text | [`components/home/`](components/home), in the page's order in [`app/page.tsx`](app/page.tsx). |
+| The app's pictures | `scripts/screenshots.sh [path to videres_wealth]` takes them all again (`public/images/`): the app itself, on invented data. |
 
 ## Deploy
 

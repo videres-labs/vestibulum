@@ -12,3 +12,8 @@ export const RELEASES_URL = "https://github.com/videres-labs/forum/releases";
 // TODO: the Discord server's invite link (a permanent one: Server Settings › Invites, "Never").
 // While it is empty, the Discord buttons are left out of the page.
 export const DISCORD_URL = "";
+
+// TODO: the app's releases, once they are public:
+// "https://github.com/videres-labs/videres_wealth/releases/latest".
+// While it is empty, the page says the app is coming and leads to the self-hosted install.
+export const APP_DOWNLOAD_URL = "";

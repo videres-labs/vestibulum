@@ -1,31 +1,97 @@
-import { BarChart3 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
-export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+// ─── Text ──────────────────────────────────────────────────────────────────────
+
+/** A section's opening, centred: the title, its second half in italics, and a line under it. */
+export function SectionHead({ title, em, children, stacked = false }: {
+  title: string;
+  em: string;
+  children?: React.ReactNode;
+  /** The italics on a line of their own. */
+  stacked?: boolean;
+}) {
   return (
-    <div className="flex items-center gap-2 mb-4">
-      <span className={`w-5 h-px ${light ? "bg-gold/50" : "bg-gold"}`} />
-      <span className={`text-[11px] font-medium tracking-[0.12em] uppercase ${light ? "text-gold/70" : "text-gold-dark"}`}>
-        {children}
-      </span>
+    <div className="mx-auto max-w-2xl text-center">
+      <Title title={title} em={em} stacked={stacked} />
+      {children && <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft text-balance">{children}</p>}
     </div>
   );
 }
 
-export function Heading({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+export function Title({ title, em, stacked = false }: { title: string; em: string; stacked?: boolean }) {
   return (
-    <h2 className={`font-display text-[clamp(26px,3.5vw,46px)] font-bold leading-[1.1] tracking-tight ${light ? "text-white" : "text-ink"}`}>
-      {children}
+    <h2 className="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.08] tracking-[-0.025em] text-balance">
+      {title} {stacked && <br />}
+      <em>{em}</em>
     </h2>
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+/** "Bold claim. The rest of the sentence", as the cards open. */
+export function Lead({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
+  return (
+    <p className={`leading-snug text-ink-soft ${className}`}>
+      <strong className="font-semibold text-ink">{title}.</strong> {children}
+    </p>
+  );
+}
+
+// ─── Links ─────────────────────────────────────────────────────────────────────
+
+const BUTTON = {
+  dark: "bg-ink text-cream shadow-[0_10px_24px_-10px_rgba(28,25,23,0.55)] hover:bg-[#35302b]",
+  light: "bg-white text-ink ring-1 ring-line hover:ring-ink/40",
+};
+
+/** A link: within the site through Next, out of it in a new tab. */
+export function SmartLink({ href, children, className, ...rest }: React.ComponentProps<"a"> & { href: string }) {
+  return href.startsWith("http") ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...rest}>{children}</a>
+  ) : (
+    <Link href={href} className={className} {...rest}>{children}</Link>
+  );
+}
+
+export function Button({ href, children, tone = "dark", className = "" }: {
+  href: string;
+  children: React.ReactNode;
+  tone?: keyof typeof BUTTON;
+  className?: string;
+}) {
+  return (
+    <SmartLink
+      href={href}
+      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-7 text-[15px] font-semibold transition ${BUTTON[tone]} ${className}`}
+    >
+      {children}
+    </SmartLink>
+  );
+}
+
+export function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <SmartLink href={href} className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-ink hover:text-gold-dark transition-colors">
+      {children} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+    </SmartLink>
+  );
+}
+
+// ─── Marks ─────────────────────────────────────────────────────────────────────
+
+/** Videres' mark, the app's icon: an eye between two brackets on its dark tile. */
+export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="w-7 h-7 flex items-center justify-center rounded-sm bg-ink">
-        <BarChart3 className="w-3.5 h-3.5 stroke-gold" strokeWidth={2} />
-      </span>
-      <span className={`font-display text-[20px] font-bold tracking-tight ${light ? "text-white" : "text-ink"}`}>Videres</span>
+      <svg viewBox="0 0 1024 1024" className="h-9 w-9" aria-hidden>
+        <rect width="1024" height="1024" rx="232" fill="#1F1A16" />
+        <g transform="translate(152 152) scale(3.6)" fill="none">
+          <path d="M66 58 L32 91 Q24 100 32 109 L66 142 M134 58 L168 91 Q176 100 168 109 L134 142" stroke="#F4EFE6" strokeWidth="20" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M100 78 A22 22 0 0 1 103.105 121.780" stroke="#B4532A" strokeWidth="18" />
+          <path d="M97.123 121.811 A22 22 0 0 1 95.796 78.405" stroke="#6E8B88" strokeWidth="18" />
+        </g>
+      </svg>
+      <span className="font-display text-[21px] font-bold tracking-[-0.02em]">Videres</span>
     </span>
   );
 }
@@ -47,10 +113,3 @@ export function DiscordIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-export function ExternalLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-    </a>
-  );
-}

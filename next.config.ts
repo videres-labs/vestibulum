@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 // The changelog is read from content/ at build time; nothing runs on a server.
 const nextConfig: NextConfig = {
   output: "export",
+  // No server to resize them: the pictures are already WebP at the size they are shown.
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
