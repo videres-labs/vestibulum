@@ -3,13 +3,19 @@
 import 'dart:io';
 import 'dart:ui' show Size;
 
+import 'package:flutter/material.dart' show Scaffold;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:videres_wealth/features/lab/lab_tools.dart';
+import 'package:go_router/go_router.dart';
+import 'package:videres_wealth/features/strategies/models/adopted_strategy.dart';
+import 'package:videres_wealth/features/strategies/models/strategy_params.dart';
+import 'package:videres_wealth/features/strategies/strategies_providers.dart';
 import 'package:videres_wealth/router.dart';
 
 import '../../test/support/settle.dart';
 import 'advisor_pictures.dart';
 import 'app.dart';
+import 'invented_market.dart';
 import 'investor.dart';
 import 'investor_pictures.dart';
 import 'stage.dart';
@@ -19,6 +25,49 @@ Future<void> _shot(WidgetTester tester, String name, String route, {double scrol
   await pictured(tester, route);
   await save(tester, name, [await pictured(tester, route, scroll: scroll)]);
 }
+
+/// A strategy on the invented securities, as the builder would send it: what it starts with and adds
+/// each month are the builder's own first figures.
+StrategyParams _strategy(Map<Invented, double> weights) => StrategyParams(
+  targets: [
+    for (final MapEntry(key: i, value: pct) in weights.entries)
+      AssetTarget(
+        StrategyAsset(
+          listingId: i.listing.listingId,
+          ticker: i.ticker,
+          isin: i.isin,
+          assetId: null,
+          exchangeMic: i.listing.mic,
+          name: i.name,
+          currency: i.currency,
+        ),
+        pct,
+      ),
+  ],
+  initialAmount: 10000,
+  rebalancing: const StrategyRebalancing(
+    mode: 'calendar',
+    frequency: 'annual',
+    thresholdPct: null,
+    relativeThresholdPct: null,
+  ),
+  contributions: const StrategyCashFlow(
+    enabled: true,
+    amount: 200,
+    amountType: 'fixed',
+    frequency: 'monthly',
+    allocation: 'target',
+  ),
+  withdrawals: const StrategyCashFlow(enabled: false, amount: 0, amountType: 'fixed', frequency: 'annual'),
+  costs: const StrategyCosts(commissionPct: 0, fixedFee: 1, spreadPct: 0.1),
+);
+
+/// The strategies compared in the pictures: short names, the comparison's rows cut long ones.
+final _strategies = {
+  'Balanced': _strategy({world: 60, bonds: 40}),
+  'Growth': _strategy({world: 80, emerging: 10, bonds: 10}),
+  'Cautious': _strategy({world: 25, bonds: 75}),
+};
 
 void main() {
   prepare();
@@ -41,7 +90,20 @@ void main() {
       await _shot(tester, 'phone-budgets', walletBudgetsRoute(null));
       await _shot(tester, 'phone-property', propertyRoute(emma.flat), scroll: 645);
       await _shot(tester, 'phone-policy', policyRoute);
-      await _shot(tester, 'phone-stress-test', labToolRoute(LabTool.stress, emma.longTerm));
+      await _shot(tester, 'phone-strategy', strategyBuilderRoute);
+      // Three strategies backtested on the invented prices, then side by side as Strategies opens them.
+      final source = ProviderScope.containerOf(
+        tester.element(find.byType(Scaffold).last),
+      ).read(strategiesSourceProvider);
+      final compared = <({String uuid, String name})>[];
+      for (final MapEntry(key: name, value: strategy) in _strategies.entries) {
+        final backtest = (await tester.runAsync(() => source.createBacktest(name, strategy)))!;
+        compared.add((uuid: backtest.uuid, name: name));
+      }
+      await pictured(tester, strategiesRoute);
+      GoRouter.of(tester.element(find.byType(Scaffold).last)).push(strategiesCompareRoute, extra: compared);
+      await settle(tester, rounds: 60);
+      await save(tester, 'phone-compare', [await drawn(tester, pictureScale)]);
     });
   }, timeout: const Timeout(Duration(minutes: 8)));
 

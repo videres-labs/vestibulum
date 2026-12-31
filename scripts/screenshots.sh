@@ -32,7 +32,8 @@ for tab in net-worth investments spending real-estate; do
   picture "desktop-$tab" "desktop-$tab" 2080
   picture "phone-$tab" "phone-$tab" 600
 done
-picture phone-stress-test phone-stress-test 600
+picture phone-strategy phone-strategy 600
+picture phone-compare phone-compare 600
 picture card-investments phone-performance 780 26 490 728 900
 picture card-spending phone-budgets 780 26 212 728 1000
 picture card-real-estate phone-property 780 26 500 728 1000

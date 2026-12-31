@@ -330,11 +330,20 @@ export function Assistant() {
 // ─── BEFORE IT HAPPENS ─────────────────────────────────────────────────────────
 
 const TOOLS = [
+  { figure: "40", unit: "years of prices, at most", title: "Strategies", text: "Pick a ready-made mix or set your own weights and rebalancing rule, run it on the past, and compare several side by side before you adopt one." },
   { figure: "3", unit: "real crises", title: "Stress tests", text: "Put a portfolio through the 2008 crisis, the Covid crash or the 2022 rate hikes, or a shock of your own." },
   { figure: "10,000", unit: "simulated markets", title: "Projections", text: "Will it reach a goal, will it last, and how much could you take out each month." },
-  { figure: "40", unit: "years of prices, at most", title: "Backtests", text: "A strategy's weights and its rebalancing rule, run on the past before you adopt it." },
   { figure: "1", unit: "page", title: "Taxes", text: "What Italy asks in a year on investments, property and holdings, with the instalments. An estimate to plan with." },
 ];
+
+/** A phone's screen in its frame, rounded in proportion to its width. */
+function Phone({ image, alt, className = "" }: { image: string; alt: string; className?: string }) {
+  return (
+    <div className={`rounded-[13%/6.2%] bg-[#0d0c0b] p-[3.2%] shadow-[0_40px_80px_-30px_rgba(28,25,23,0.6)] ${className}`}>
+      <Image src={`/images/${image}.webp`} alt={alt} width={600} height={1298} className="h-auto w-full rounded-[10.5%/4.85%]" />
+    </div>
+  );
+}
 
 export function Foresight() {
   return (
@@ -342,7 +351,7 @@ export function Foresight() {
       <div>
         <Eyebrow>Tools</Eyebrow>
         <Heading>Try it before it happens.</Heading>
-        <Lede>A crisis, a goal or a tax year, run on your own figures first.</Lede>
+        <Lede>A strategy, a crisis, a goal or a tax year, run before any of it is real.</Lede>
         <dl className="mt-12 border-b border-line">
           {TOOLS.map((t) => (
             <div key={t.title} className="grid grid-cols-[6.5rem_1fr] gap-x-5 border-t border-line py-6 sm:grid-cols-[11rem_1fr] sm:gap-x-8">
@@ -358,8 +367,9 @@ export function Foresight() {
           ))}
         </dl>
       </div>
-      <div className="mx-auto w-full max-w-[310px] rounded-[46px] bg-[#0d0c0b] p-2.5 shadow-[0_40px_80px_-30px_rgba(28,25,23,0.6)]">
-        <Image src="/images/phone-stress-test.webp" alt="A new stress test in the app on a phone, with three past crises to pick from" width={600} height={1298} className="h-auto w-full rounded-[37px]" />
+      <div className="relative mx-auto w-full max-w-[470px] pb-[16%]">
+        <Phone image="phone-strategy" alt="A new strategy in the app on a phone: ready-made mixes to pick from, the balanced 60/40 chosen, and the button that runs its backtest" className="w-[54%]" />
+        <Phone image="phone-compare" alt="Three strategies compared in the app on a phone: their cumulative return on one chart, then what each is worth and what went into it" className="absolute right-0 top-[10%] w-[54%]" />
       </div>
     </section>
   );
