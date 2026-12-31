@@ -39,5 +39,8 @@ picture card-real-estate phone-property 780 26 500 728 1000
 picture card-policy phone-policy 780 26 660 728 1000
 picture card-net-worth desktop-net-worth 1500 640 858 2146 942
 picture card-assistant desktop-assistant 1200 1510 456 1264 1100
-picture card-advisor desktop-advisor 1500 641 236 2144 1040
+picture card-advisor-profile phone-advisor-profile 780 26 270 728 1000
+picture card-advisor-requests phone-advisor-requests 780 26 520 728 1000
+picture card-advisor-clients phone-advisor-clients 780 26 660 728 1000
+picture card-advisor-client desktop-advisor-client 1500 641 215 2144 1500
 du -h "$out"/*.webp

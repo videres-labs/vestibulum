@@ -119,6 +119,39 @@ const STEPS = [
   { title: "Stay in charge", text: "They read, and never change a thing. Stop sharing, and their copy is deleted." },
 ];
 
+/** What an advisor does first: be found, answer, follow. */
+const PRACTICE = [
+  {
+    title: "Say what you offer",
+    text: "A profile in the words of the investors' policies: what you manage, the purposes and risk profiles you follow, how you meet and how you are paid. Publish it, update it, take it down.",
+    image: "card-advisor-profile",
+    alt: "An advisor's profile in the app: what they offer and what they manage",
+    glow: "#C49A3C",
+  },
+  {
+    title: "Answer who writes to you",
+    text: "An investor who chose you sends a request. Read their Investment Policy first, then accept them as a client, or decline.",
+    image: "card-advisor-requests",
+    alt: "An investor's request in the app, with their Investment Policy to read and the choice to accept or decline",
+    glow: "#6E8B88",
+  },
+  {
+    title: "See your whole practice",
+    text: "The assets under advice and each client's share of them, what they put in and what it made, and every client's return and risk side by side.",
+    image: "card-advisor-clients",
+    alt: "An advisor's clients in the app: the assets under advice and each client's share",
+    glow: "#2F6FDB",
+  },
+];
+
+/** The rest of an advisor's desk. */
+const DESK = [
+  { title: "Messages", text: "A conversation with each client, where everything else starts." },
+  { title: "Appointments", text: "Propose a time, the client accepts or declines, and it shows in your calendar." },
+  { title: "Fees", text: "Propose your terms to a client, and send the payment requests that follow." },
+  { title: "Earnings", text: "What your clients paid you, by month, by source and by client." },
+];
+
 export function Advisors() {
   return (
     <section id="advisors" className="border-y border-line bg-paper">
@@ -147,29 +180,64 @@ export function Advisors() {
           <Stage image="card-policy" height={1071} alt="An Investment Policy in the app: its purpose, goals and target return" glow="#C49A3C" className="h-[380px] lg:h-[580px] lg:self-center" width="max-w-[410px]" />
         </div>
 
-        <article className="mt-14 grid items-center gap-9 rounded-[24px] bg-ink p-7 text-cream md:mt-20 md:p-10 lg:grid-cols-[4fr_7fr] lg:gap-14">
-          <div>
-            <Eyebrow light>If you are an advisor</Eyebrow>
-            <h3 className="font-display text-[30px] font-bold leading-tight tracking-[-0.02em]">Your practice, in the same app.</h3>
-            <Arrows
-              light
-              className="mt-6"
-              items={[
-                "Say what you offer, and be found by the investors it suits",
-                "Requests, messages and appointments in one place",
-                "Each client's portfolios as they share them, with their returns and risk",
-                "Your fees, and what you have earned",
-              ]}
-            />
-          </div>
-          <Image
-            src="/images/card-advisor.webp"
-            alt="An advisor's clients in the app: the assets under advice, and each client's share and return"
-            width={1500}
-            height={728}
-            className="h-auto w-full rounded-[14px]"
-          />
-        </article>
+        <div className="mt-16 border-t border-line pt-14 md:mt-24 md:pt-20">
+          <Eyebrow>If you are an advisor</Eyebrow>
+          <h3 className="font-display text-[clamp(26px,3vw,36px)] font-bold leading-tight tracking-[-0.02em]">Your practice, in the same app.</h3>
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-soft">
+            Open Videres as an advisor and it is your desk: the investors who look for you, the
+            clients you follow, and what you agreed with each of them.
+          </p>
+
+          <ul className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
+            {PRACTICE.map((p) => (
+              <li key={p.title} className="grid items-center gap-6 sm:grid-cols-2 lg:block">
+                <Stage image={p.image} height={1071} alt={p.alt} glow={p.glow} className="h-[340px] lg:h-[400px]" />
+                <div className="lg:mt-6">
+                  <h4 className="text-[19px] font-semibold">{p.title}</h4>
+                  <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <article className="mt-12 grid overflow-hidden rounded-[24px] bg-ink text-cream md:mt-16 lg:grid-cols-[4fr_7fr]">
+            <div className="p-7 md:p-10 lg:self-center">
+              <p className="text-[15px] font-semibold text-gold-soft">Client by client</p>
+              <h4 className="mt-2 font-display text-[30px] font-bold leading-tight tracking-[-0.02em]">Each portfolio, as they share it.</h4>
+              <p className="mt-3 text-[17px] leading-relaxed text-cream/75">
+                Open a client and read what they chose to show you: performance, transactions,
+                trading costs and the key figures. Yours is a read-only copy, renewed after they
+                change something.
+              </p>
+              <Arrows
+                light
+                className="mt-6"
+                items={[
+                  "Set a watch rule on a client's portfolio, to be told when it moves",
+                  "Share a strategy: they read its targets, and where the portfolio stands",
+                ]}
+              />
+            </div>
+            <div className="overflow-hidden px-7 md:px-10 lg:pl-0 lg:pt-10">
+              <Image
+                src="/images/card-advisor-client.webp"
+                alt="A client's page as their advisor sees it: value, invested, profit and return, the note that it is a read-only copy, and the performance since inception"
+                width={1500}
+                height={1049}
+                className="h-auto w-[165%] max-w-none rounded-t-[14px] sm:w-full"
+              />
+            </div>
+          </article>
+
+          <dl className="mt-12 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {DESK.map((d) => (
+              <div key={d.title} className="border-t border-line pt-5">
+                <dt className="text-[17px] font-semibold">{d.title}</dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">{d.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
