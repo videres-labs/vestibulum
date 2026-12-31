@@ -1,6 +1,7 @@
 // The site's pictures, taken by videres_wealth's own harness (its tool/screenshots/), on invented
 // people, securities and prices. scripts/screenshots.sh puts this file there, runs it and takes it away.
 import 'dart:io';
+import 'dart:ui' show Size;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:videres_wealth/features/lab/lab_tools.dart';
@@ -59,6 +60,9 @@ void main() {
         await settle(tester, rounds: 40);
       }
       expect(opened, findsWidgets, reason: "the client's page didn't open");
+      // A taller window, for the cards under the banner to be whole.
+      resize(tester, const Size(1440, 1120));
+      await settle(tester, rounds: 20);
       await save(tester, 'desktop-advisor-client', [await drawn(tester, pictureScale)]);
       resize(tester, phone);
       // Past the register number, on what the advisor offers and manages.

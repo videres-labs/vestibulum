@@ -218,13 +218,13 @@ export function Advisors() {
                 ]}
               />
             </div>
-            <div className="overflow-hidden px-7 md:px-10 lg:pl-0 lg:pt-10">
+            <div className="overflow-hidden pb-7 pl-7 sm:px-7 md:px-10 md:pb-10 lg:self-center lg:py-10 lg:pl-0">
               <Image
                 src="/images/card-advisor-client.webp"
-                alt="A client's page as their advisor sees it: value, invested, profit and return, the note that it is a read-only copy, and the performance since inception"
+                alt="A client's page as their advisor sees it: value, invested, profit and return, the note that it is a read-only copy, their performance since inception and the month so far"
                 width={1500}
-                height={1049}
-                className="h-auto w-[165%] max-w-none rounded-t-[14px] sm:w-full"
+                height={1241}
+                className="h-auto w-[165%] max-w-none rounded-l-[14px] sm:w-full sm:rounded-[14px]"
               />
             </div>
           </article>
