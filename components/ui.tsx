@@ -1,48 +1,48 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+/** The page's column: every band is full width, its content this wide. */
+export const WRAP = "mx-auto w-full max-w-[1200px] px-5 md:px-8";
+
 // ─── Text ──────────────────────────────────────────────────────────────────────
 
-/** A section's opening, centred: the title, its second half in italics, and a line under it. */
-export function SectionHead({ title, em, children, stacked = false }: {
-  title: string;
-  em: string;
-  children?: React.ReactNode;
-  /** The italics on a line of their own. */
-  stacked?: boolean;
-}) {
+/** A section's label, with the gold rule the app's own have. */
+export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
-      <Title title={title} em={em} stacked={stacked} />
-      {children && <p className="mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-ink-soft text-balance">{children}</p>}
-    </div>
-  );
-}
-
-export function Title({ title, em, stacked = false }: { title: string; em: string; stacked?: boolean }) {
-  return (
-    <h2 className="font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.08] tracking-[-0.025em] text-balance">
-      {title} {stacked && <br />}
-      <em>{em}</em>
-    </h2>
-  );
-}
-
-/** "Bold claim. The rest of the sentence", as the cards open. */
-export function Lead({ title, children, className = "" }: { title: string; children: React.ReactNode; className?: string }) {
-  return (
-    <p className={`leading-snug text-ink-soft ${className}`}>
-      <strong className="font-semibold text-ink">{title}.</strong> {children}
+    <p className={`mb-5 flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.14em] ${light ? "text-gold-soft" : "text-gold-dark"}`}>
+      <span className="h-px w-6 bg-gold" aria-hidden />
+      {children}
     </p>
   );
 }
 
-// ─── Links ─────────────────────────────────────────────────────────────────────
+export function Heading({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <h2 className={`font-display text-[clamp(30px,3.8vw,46px)] font-bold leading-[1.08] tracking-[-0.02em] text-balance ${className}`}>
+      {children}
+    </h2>
+  );
+}
 
-const BUTTON = {
-  dark: "bg-ink text-cream shadow-[0_10px_24px_-10px_rgba(28,25,23,0.55)] hover:bg-[#35302b]",
-  light: "bg-white text-ink ring-1 ring-line hover:ring-ink/40",
-};
+export function Lede({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return <p className={`mt-5 max-w-xl text-[17px] leading-relaxed ${light ? "text-cream/70" : "text-ink-soft"}`}>{children}</p>;
+}
+
+/** A list whose marks are gold arrows, as the changelog's are. */
+export function Arrows({ items, light = false, className = "" }: { items: string[]; light?: boolean; className?: string }) {
+  return (
+    <ul className={`space-y-2.5 ${className}`}>
+      {items.map((item) => (
+        <li key={item} className={`flex gap-3 text-[16px] leading-snug ${light ? "text-cream/80" : "text-ink-soft"}`}>
+          <span className="text-gold" aria-hidden>→</span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ─── Links ─────────────────────────────────────────────────────────────────────
 
 /** A link: within the site through Next, out of it in a new tab. */
 export function SmartLink({ href, children, className, ...rest }: React.ComponentProps<"a"> & { href: string }) {
@@ -53,6 +53,14 @@ export function SmartLink({ href, children, className, ...rest }: React.Componen
   );
 }
 
+const BUTTON = {
+  gold: "bg-gold text-ink hover:bg-gold-soft",
+  dark: "bg-ink text-cream hover:bg-[#35302b]",
+  line: "border border-ink/25 text-ink hover:border-ink",
+  lineLight: "border border-white/25 text-cream hover:border-white/60",
+};
+
+/** Almost square, as the app's buttons are. */
 export function Button({ href, children, tone = "dark", className = "" }: {
   href: string;
   children: React.ReactNode;
@@ -62,7 +70,7 @@ export function Button({ href, children, tone = "dark", className = "" }: {
   return (
     <SmartLink
       href={href}
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-7 text-[15px] font-semibold transition ${BUTTON[tone]} ${className}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[3px] px-6 text-[15px] font-semibold transition-colors ${BUTTON[tone]} ${className}`}
     >
       {children}
     </SmartLink>
@@ -71,7 +79,7 @@ export function Button({ href, children, tone = "dark", className = "" }: {
 
 export function ArrowLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <SmartLink href={href} className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-ink hover:text-gold-dark transition-colors">
+    <SmartLink href={href} className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-gold-dark transition-colors hover:text-ink">
       {children} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
     </SmartLink>
   );
@@ -82,7 +90,7 @@ export function ArrowLink({ href, children }: { href: string; children: React.Re
 /** Videres' mark, the app's icon: an eye between two brackets on its dark tile. */
 export function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-2">
       <svg viewBox="0 0 1024 1024" className="h-9 w-9" aria-hidden>
         <rect width="1024" height="1024" rx="232" fill="#1F1A16" />
         <g transform="translate(152 152) scale(3.6)" fill="none">

@@ -9,7 +9,7 @@ const display = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic
 
 const SITE_TITLE = "Videres: All of Your Wealth, Understood";
 const SITE_DESCRIPTION =
-  "Open-source, self-hosted wealth tracking: investment portfolios, bank accounts and property in one place, analysed with professional tools, with an AI assistant that only quotes your real figures.";
+  "Open-source wealth tracking that stays on your device: investment portfolios, bank accounts and property in one place, analysed with professional tools, with an AI assistant that only quotes your real figures.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

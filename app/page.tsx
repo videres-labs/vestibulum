@@ -1,28 +1,25 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Assistant, Everything, Privacy } from "@/components/home/features";
 import { Hero } from "@/components/home/Hero";
-import { Closing, Foresight, Roadmap, Run, Tools, Together, WhatsNew } from "@/components/home/more";
+import { Advisors, Assistant, Foresight, Get, Principles, Roadmap, WhatsNew, Worlds } from "@/components/home/sections";
 import { getChangelog } from "@/lib/changelog";
 
-// The page reads top-down: the app itself, what it covers, why it can be trusted, the assistant,
-// who it is for, how far it looks, how to run it, its further tools, where it is going.
+// The page reads top-down: the app itself, the three worlds it covers, working with an advisor, the
+// rules it keeps, the assistant, its tools for what may come, how to get it, where it is going.
 export default function Home() {
   return (
     <>
       <Header />
       <main>
         <Hero />
-        <Everything />
-        <Privacy />
+        <Worlds />
+        <Advisors />
+        <Principles />
         <Assistant />
-        <Together />
         <Foresight />
-        <Run />
-        <Tools />
+        <Get />
         <Roadmap />
         <WhatsNew entries={getChangelog().slice(0, 3)} />
-        <Closing />
       </main>
       <Footer />
     </>

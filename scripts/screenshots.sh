@@ -27,16 +27,17 @@ picture() { # name, source, width, [crop: x y w h]
 }
 
 mkdir -p "$out"
+rm -f "$out"/*.webp
 for tab in net-worth investments spending real-estate; do
   picture "desktop-$tab" "desktop-$tab" 2080
   picture "phone-$tab" "phone-$tab" 600
 done
+picture phone-stress-test phone-stress-test 600
 picture card-investments phone-performance 780 26 490 728 900
-picture card-net-worth desktop-net-worth 1500 640 858 2146 942
 picture card-spending phone-budgets 780 26 212 728 1000
-picture card-real-estate desktop-real-estate 1500 641 895 2144 905
+picture card-real-estate phone-property 780 26 500 728 1000
+picture card-policy phone-policy 780 26 660 728 1000
+picture card-net-worth desktop-net-worth 1500 640 858 2146 942
 picture card-assistant desktop-assistant 1200 1510 456 1264 1100
-picture card-stress-test phone-stress-test 720 26 200 728 1260
-picture card-projection phone-projection 720 26 200 728 1260
-picture card-taxes phone-taxes 720 26 200 728 1010
+picture card-advisor desktop-advisor 1500 641 236 2144 1040
 du -h "$out"/*.webp

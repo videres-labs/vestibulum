@@ -1,39 +1,47 @@
-import { CONTRIBUTE_URL, DISCORD_URL, GITHUB_ORG_URL, INSTALL_URL, RELEASES_URL } from "@/lib/site";
-import { DiscordIcon, GitHubIcon, Logo, SmartLink } from "./ui";
+import { DISCORD_URL, GITHUB_ORG_URL } from "@/lib/site";
+import { Button, Logo, SmartLink, WRAP } from "./ui";
 
 const COLUMNS = [
-  { title: "Product", links: [["Features", "/#features"], ["Assistant", "/#assistant"], ["Roadmap", "/#roadmap"], ["Changelog", "/changelog"]] },
-  { title: "Get it", links: [["Ways to run it", "/#run"], ["Installation guide", INSTALL_URL], ["Releases", RELEASES_URL]] },
-  { title: "Community", links: [["GitHub", GITHUB_ORG_URL], ...(DISCORD_URL ? [["Discord", DISCORD_URL]] : []), ["Contribute", CONTRIBUTE_URL]] },
+  { title: "Product", links: [["Features", "/#features"], ["Advisors", "/#advisors"], ["Assistant", "/#assistant"], ["Get the app", "/#get"]] },
+  { title: "Project", links: [["Principles", "/#principles"], ["Roadmap", "/#roadmap"], ["Changelog", "/changelog"]] },
+  { title: "Community", links: [["GitHub", GITHUB_ORG_URL], ...(DISCORD_URL ? [["Discord", DISCORD_URL]] : [])] },
 ];
 
-export function Footer() {
+/** The page's last word, then its links. With [closing] false, the links alone. */
+export function Footer({ closing = true }: { closing?: boolean }) {
   return (
-    <footer className="border-t border-line px-5 py-14 md:px-6">
-      <div className="mx-auto max-w-[1152px]">
+    <footer className="bg-night text-cream">
+      {closing && (
+        <div className={`${WRAP} border-b border-white/10 py-20 md:py-28`}>
+          <h2 className="font-display text-[clamp(38px,5.6vw,68px)] font-bold leading-[1.03] tracking-[-0.03em]">
+            See your things, <em className="text-gold-soft">all of them.</em>
+          </h2>
+          <p className="mt-6 max-w-md text-[18px] leading-relaxed text-cream/70">
+            That is what <i>vide res</i> means. Start with one account, and add the rest as you go.
+          </p>
+          <Button href="/#get" tone="gold" className="mt-8">Get Videres</Button>
+        </div>
+      )}
+      <div className={`${WRAP} py-14`}>
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Logo />
-            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-ink-soft">
-              Open-source wealth tracking that runs on your own machine.
+            <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-cream/60">
+              Open-source wealth tracking that stays on your own device.
             </p>
-            <div className="-ml-3 mt-3 flex text-faint">
-              <SmartLink href={GITHUB_ORG_URL} aria-label="GitHub" className="grid h-11 w-11 place-items-center hover:text-ink"><GitHubIcon className="h-5 w-5" /></SmartLink>
-              {DISCORD_URL && <SmartLink href={DISCORD_URL} aria-label="Discord" className="grid h-11 w-11 place-items-center hover:text-ink"><DiscordIcon className="h-5 w-5" /></SmartLink>}
-            </div>
           </div>
           {COLUMNS.map((c) => (
             <div key={c.title}>
-              <h2 className="mb-3 text-[15px] font-semibold">{c.title}</h2>
+              <h2 className="mb-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-gold-soft">{c.title}</h2>
               <ul>
                 {c.links.map(([label, href]) => (
-                  <li key={label}><SmartLink href={href} className="inline-block py-1.5 text-[15px] text-ink-soft hover:text-ink">{label}</SmartLink></li>
+                  <li key={label}><SmartLink href={href} className="inline-block py-1.5 text-[15px] text-cream/70 hover:text-cream">{label}</SmartLink></li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <div className="mt-12 space-y-4 border-t border-line pt-8 text-[13px] leading-relaxed text-faint">
+        <div className="mt-12 space-y-4 border-t border-white/10 pt-8 text-[13px] leading-relaxed text-cream/45">
           <p>
             Videres&apos;s dashboards, insights, assistant and reports include narrative analysis
             produced by an AI model and are provided for informational and educational purposes
