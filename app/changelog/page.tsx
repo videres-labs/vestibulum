@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Footer, Header } from "@/components/Chrome";
-import { ChangelogEntryCard } from "@/components/sections";
-import { Eyebrow } from "@/components/ui";
+import { ChangelogEntryCard } from "@/components/ChangelogEntryCard";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Eyebrow, Lede, WRAP } from "@/components/ui";
 import { getChangelog } from "@/lib/changelog";
-import { RELEASES_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -16,26 +16,19 @@ export default function ChangelogPage() {
   return (
     <>
       <Header />
-      <main className="max-w-4xl mx-auto px-4 md:px-6 py-16 md:py-24">
+      <main className={`${WRAP} pb-24 pt-16 md:pt-24`}>
         <Eyebrow>Changelog</Eyebrow>
-        <h1 className="font-display text-[clamp(30px,4vw,48px)] font-black tracking-tight leading-[1.1] mb-3">
-          What&apos;s new in Videres
-        </h1>
-        <p className="text-[14px] font-light text-muted mb-10 max-w-lg">
-          Every change worth knowing about, newest first. The releases themselves, with the version
-          of each service, are on{" "}
-          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-gold-dark">
-            GitHub
-          </a>
-          .
-        </p>
-        {entries.length === 0 ? (
-          <p className="text-[14px] text-muted">Nothing here yet.</p>
-        ) : (
-          entries.map((e) => <ChangelogEntryCard key={e.slug} entry={e} />)
-        )}
+        <h1 className="font-display text-[clamp(38px,5vw,60px)] font-bold leading-[1.05] tracking-[-0.03em]">What&apos;s new</h1>
+        <Lede>Every change worth knowing about, newest first.</Lede>
+        <div className="mt-14 border-b border-line">
+          {entries.length === 0 ? (
+            <p className="border-t border-line py-10 text-muted">Nothing here yet.</p>
+          ) : (
+            entries.map((e) => <ChangelogEntryCard key={e.slug} entry={e} />)
+          )}
+        </div>
       </main>
-      <Footer />
+      <Footer closing={false} />
     </>
   );
 }

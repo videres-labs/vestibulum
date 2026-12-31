@@ -1,23 +1,25 @@
-import { Footer, Header } from "@/components/Chrome";
-import { ChangelogPreview, Community, Features, Hero, Install, Principles, Roadmap } from "@/components/sections";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/home/Hero";
+import { Advisors, Assistant, Foresight, Get, Principles, Roadmap, WhatsNew, Worlds } from "@/components/home/sections";
 import { getChangelog } from "@/lib/changelog";
 
-// The page reads top-down: what it is, what it does, how to run it, the rules it keeps, where it
-// is going, what changed lately, and where to find the people behind it.
+// The page reads top-down: the app itself, the three worlds it covers, working with an advisor, the
+// rules it keeps, the assistant, its tools for what may come, how to get it, where it is going.
 export default function Home() {
-  const latest = getChangelog().slice(0, 3);
-
   return (
     <>
       <Header />
       <main>
         <Hero />
-        <Features />
-        <Install />
+        <Worlds />
+        <Advisors />
         <Principles />
+        <Assistant />
+        <Foresight />
+        <Get />
         <Roadmap />
-        <ChangelogPreview entries={latest} />
-        <Community />
+        <WhatsNew entries={getChangelog().slice(0, 3)} />
       </main>
       <Footer />
     </>

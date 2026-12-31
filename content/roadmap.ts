@@ -11,24 +11,24 @@ export interface RoadmapStage {
 export const ROADMAP: RoadmapStage[] = [
   {
     label: "Today",
-    title: "Open source, on your own machine",
+    title: "Everything on your own device",
     current: true,
     items: [
       "Portfolios with the full analysis and the Italian tax estimate",
-      "Strategies, backtests, catalogue and adoption with drift alerts",
-      "Bank accounts with open banking, budgets and recurring payments",
+      "Strategies, backtests and adoption with drift alerts",
+      "Accounts and cards from their statements, budgets and recurring payments",
       "Real estate ledger with mortgages, taxes and OMI market data",
       "Every tax of the year in one page, wealth taxes included",
-      "AI assistant on the model you choose, local or hosted",
-      "One folder and docker compose to install it",
+      "AI assistant on the model you choose, local or a provider's",
+      "Encrypted sync between your devices",
     ],
   },
   {
     label: "Next",
-    title: "Easier to run, easier to join",
+    title: "In your hands",
     items: [
-      "Every repository public, with a guide to contributing",
-      "The mobile app for iOS and Android",
+      "The first public release, for macOS, Windows and Android",
+      "The app on iPhone",
       "Export of all your data in one file",
     ],
   },
@@ -39,7 +39,7 @@ export const ROADMAP: RoadmapStage[] = [
       "Saved goals and Monte Carlo projections on investments, cash and property together",
       "A benchmark you choose instead of the synthetic one",
       "Your data available to the AI clients you already use, under your consent",
-      "Appointments and payments with advisors, inside the platform",
+      "Appointments and payments with advisors, inside the app",
     ],
   },
 ];

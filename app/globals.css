@@ -1,21 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
-
 @import "tailwindcss";
 
-/* The palette atrium's homepage had: cream grounds, warm ink, one gold. */
-@theme {
-  --font-sans: 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+/* The app's palette (videres_wealth, lib/constants/brand.dart): cream paper, warm ink, one gold.
+   Light only, as the app is. The faces are loaded in app/layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
 
   --color-cream: #F7F5EF;
+  --color-sand: #EFEBE0;
   --color-paper: #FDFCF8;
   --color-line: #E0DACC;
   --color-ink: #1c1917;
   --color-ink-soft: #57534e;
   --color-muted: #78716c;
-  --color-faint: #857e78;
+  --color-faint: #756e68;
   --color-gold: #C49A3C;
   --color-gold-dark: #8A6A28;
+  --color-gold-soft: #E2C27A;
   --color-night: #131210;
 }
 
@@ -25,6 +26,21 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 3px;
 }
 
 body {

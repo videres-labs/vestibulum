@@ -1,9 +1,9 @@
 # vestibulum
 
 Videres's public homepage (the *vestibulum*, the entrance before a Roman house's atrium):
-what the platform does, how to install it, its principles, the roadmap, the changelog, and the
-links to GitHub and Discord. The app itself, login included, is atrium; installing the platform
-is forum's `deploy/`.
+what the app does, how to get it, the roadmap, the changelog, and the links to GitHub and Discord.
+The app is videres_wealth, which runs on the user's device: the site offers no self-hosted install, as
+the services aren't public, and says only what that app does.
 
 A [Next.js](https://nextjs.org) static site (`output: "export"`): `next build` writes plain HTML
 to `out/`, deployed on Vercel. Nothing runs on a server.
@@ -22,8 +22,9 @@ pnpm build      # the site in out/
 | --- | --- |
 | A changelog entry | a new file in [`content/changelog/`](content/changelog), `YYYY-MM-DD-slug.md`, with `title`, `date` and optional `tags` in its front matter and Markdown below. The homepage shows the latest three; `/changelog` shows all of them. |
 | The roadmap | [`content/roadmap.ts`](content/roadmap.ts): the Today, Next and Later stages and their items. |
-| The links (GitHub, Discord, install guide) | [`lib/site.ts`](lib/site.ts). The Discord buttons appear once `DISCORD_URL` is set. |
-| The sections' text | [`components/sections.tsx`](components/sections.tsx). |
+| The links (GitHub, Discord, the app's releases) | [`lib/site.ts`](lib/site.ts). The Discord buttons appear once `DISCORD_URL` is set, the app's download once `APP_DOWNLOAD_URL` is ("Coming soon" until then). |
+| The sections' text | [`components/home/`](components/home), in the page's order in [`app/page.tsx`](app/page.tsx). |
+| The app's pictures | `scripts/screenshots.sh [path to videres_wealth]` takes them all again (`public/images/`): the app itself, on invented data. |
 
 ## Deploy
 
