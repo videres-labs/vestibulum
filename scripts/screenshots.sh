@@ -28,7 +28,7 @@ picture() { # name, source, width, [crop: x y w h]
 
 mkdir -p "$out"
 rm -f "$out"/*.webp
-for tab in net-worth investments spending real-estate; do
+for tab in net-worth investments assets spending real-estate journal news; do
   picture "desktop-$tab" "desktop-$tab" 2080
   picture "phone-$tab" "phone-$tab" 600
 done

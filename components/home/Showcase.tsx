@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, ChartPie, TrendingUp, Wallet } from "lucide-react";
+import { BookOpen, Building2, ChartCandlestick, ChartPie, Newspaper, TrendingUp, Wallet } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { WRAP } from "../ui";
@@ -8,11 +8,14 @@ import { WRAP } from "../ui";
 const TABS = [
   { id: "net-worth", label: "Net worth", icon: ChartPie, text: "Everything you own and owe, added up in your currency and revalued every day." },
   { id: "investments", label: "Investments", icon: TrendingUp, text: "Holdings from every broker, with performance net of costs, risk and allocation." },
+  { id: "assets", label: "Single assets", icon: ChartCandlestick, text: "A page for each holding: its price over time, your position and what it has earned you." },
   { id: "spending", label: "Spending", icon: Wallet, text: "Accounts and cards by category, with budgets and the payments still to come." },
   { id: "real-estate", label: "Real estate", icon: Building2, text: "Each property's equity, yield and cash flow, with its mortgage, rent and taxes." },
+  { id: "journal", label: "Journal", icon: BookOpen, text: "Articles by investors and advisors, to read, save and discuss, and a place to write your own." },
+  { id: "news", label: "News", icon: Newspaper, text: "The day's headlines and the months before, by topic or narrowed to the assets you hold." },
 ];
 
-/** The app on a desktop and a phone, one tab for each of its worlds. */
+/** The app on a desktop and a phone, one tab for each of its worlds, a single asset, the Journal and the news. */
 export function Showcase() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -91,7 +94,7 @@ export function Showcase() {
             </div>
           ))}
         </div>
-        <p className="mt-2 text-[13px] text-faint">The people and figures in the pictures are invented.</p>
+        <p className="mt-2 text-[13px] text-faint">The people, companies, articles and figures in the pictures are invented.</p>
       </div>
     </div>
   );
