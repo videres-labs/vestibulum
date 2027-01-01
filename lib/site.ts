@@ -11,3 +11,9 @@ export const DISCORD_URL = "https://discord.gg/aXRVyfQF8g";
 // "https://github.com/videres-labs/videres_wealth/releases/latest".
 // While it is empty, the page says the app is coming.
 export const APP_DOWNLOAD_URL = "";
+
+// The project the newsletter's addresses go to, the app's own (videres_wealth, tool/newsletter.sql),
+// and its publishable key: public by design, all it allows is adding an address. Without both, the
+// section is left out of the page.
+export const NEWSLETTER_URL = process.env.NEXT_PUBLIC_NEWSLETTER_URL || "";
+export const NEWSLETTER_KEY = process.env.NEXT_PUBLIC_NEWSLETTER_KEY || "";

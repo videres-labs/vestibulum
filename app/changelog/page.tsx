@@ -3,6 +3,7 @@ import { ChangelogEntryCard } from "@/components/ChangelogEntryCard";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Eyebrow, Lede, WRAP } from "@/components/ui";
+import { Newsletter } from "@/components/Newsletter";
 import { getChangelog } from "@/lib/changelog";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function ChangelogPage() {
           )}
         </div>
       </main>
+      <Newsletter />
       <Footer closing={false} />
     </>
   );
