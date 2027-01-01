@@ -59,7 +59,7 @@ export function Header() {
       </div>
       {open && (
         <nav id="menu" aria-label="Menu" className={`${WRAP} flex flex-col border-t border-white/10 py-3 lg:hidden`}>
-          {[...NAV, { label: "GitHub", href: GITHUB_ORG_URL }].map((n) => (
+          {[...NAV, ...(DISCORD_URL ? [{ label: "Discord", href: DISCORD_URL }] : []), { label: "GitHub", href: GITHUB_ORG_URL }].map((n) => (
             <SmartLink key={n.label} href={n.href} onClick={() => setOpen(false)} className="py-3 text-[17px] font-medium">{n.label}</SmartLink>
           ))}
         </nav>

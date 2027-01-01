@@ -4,9 +4,8 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://portfoliai.
 
 export const GITHUB_ORG_URL = "https://github.com/videres-labs";
 
-// TODO: the Discord server's invite link (a permanent one: Server Settings › Invites, "Never").
-// While it is empty, the Discord buttons are left out of the page.
-export const DISCORD_URL = "";
+// The Discord server's invite link. If it is empty, the Discord buttons are left out of the page.
+export const DISCORD_URL = "https://discord.gg/aXRVyfQF8g";
 
 // TODO: the app's releases, once they are public:
 // "https://github.com/videres-labs/videres_wealth/releases/latest".
