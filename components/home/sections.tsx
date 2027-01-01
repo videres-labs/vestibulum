@@ -53,7 +53,8 @@ const WORLDS = [
   },
 ];
 
-/** A piece of the app on the ink and the glow of its own banners, in [glow]'s colour. */
+/** The top of a phone running the app, on the ink and the glow of its own banners, in [glow]'s colour.
+    The screen's ground is the pictures' own (#F6F5EE), so where a picture ends never shows. */
 function Stage({ image, height, alt, glow, className = "", width = "max-w-[360px]" }: {
   image: string;
   height: number;
@@ -68,8 +69,10 @@ function Stage({ image, height, alt, glow, className = "", width = "max-w-[360px
       className={`overflow-hidden rounded-[24px] bg-ink px-6 pt-10 sm:pt-12 ${className}`}
       style={{ backgroundImage: `radial-gradient(ellipse 80% 90% at 100% 0%, ${glow}99, transparent)` }}
     >
-      <div className={`mx-auto ${width} rounded-t-[26px] bg-cream px-2 pt-2 shadow-[0_0_60px_-10px_rgba(0,0,0,0.6)]`}>
-        <Image src={`/images/${image}.webp`} alt={alt} width={780} height={height} className="h-auto w-full" />
+      <div className={`mx-auto h-full ${width} rounded-t-[40px] bg-[#0d0c0b] px-2 pt-2 shadow-[0_0_60px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/15`}>
+        <div className="h-full overflow-hidden rounded-t-[32px] bg-[#F6F5EE] px-2.5 pt-2.5">
+          <Image src={`/images/${image}.webp`} alt={alt} width={780} height={height} className="h-auto w-full" />
+        </div>
       </div>
     </div>
   );
