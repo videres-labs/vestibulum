@@ -54,7 +54,8 @@ const WORLDS = [
 ];
 
 /** The top of a phone running the app, on the ink and the glow of its own banners, in [glow]'s colour.
-    The screen's ground is the pictures' own (#F6F5EE), so where a picture ends never shows. */
+    The screen's ground is the pictures' own (#F6F5EE), so where a picture ends never shows;
+    a metal rim keeps the dark frame apart from the dark ground. */
 function Stage({ image, height, alt, glow, className = "", width = "max-w-[360px]" }: {
   image: string;
   height: number;
@@ -69,8 +70,8 @@ function Stage({ image, height, alt, glow, className = "", width = "max-w-[360px
       className={`overflow-hidden rounded-[24px] bg-ink px-6 pt-10 sm:pt-12 ${className}`}
       style={{ backgroundImage: `radial-gradient(ellipse 80% 90% at 100% 0%, ${glow}99, transparent)` }}
     >
-      <div className={`mx-auto h-full ${width} rounded-t-[40px] bg-[#0d0c0b] px-2 pt-2 shadow-[0_0_60px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/15`}>
-        <div className="h-full overflow-hidden rounded-t-[32px] bg-[#F6F5EE] pt-2.5">
+      <div className={`mx-auto h-full ${width} rounded-t-[40px] bg-[#0d0c0b] px-2.5 pt-2.5 shadow-[0_0_60px_-10px_rgba(0,0,0,0.6)] ring-2 ring-[#857d74]`}>
+        <div className="h-full overflow-hidden rounded-t-[30px] bg-[#F6F5EE] pt-2.5">
           <Image src={`/images/${image}.webp`} alt={alt} width={780} height={height} className="h-auto w-full" />
         </div>
       </div>
@@ -222,14 +223,14 @@ export function Advisors() {
                 ]}
               />
             </div>
-            <div className="overflow-hidden pb-7 pl-7 sm:px-7 md:px-10 md:pb-10 lg:self-center lg:py-10 lg:pl-0">
-              <div className="w-[165%] rounded-[20px] bg-[#0d0c0b] p-2 ring-1 ring-white/15 sm:w-full">
+            <div className="px-7 pb-7 md:px-10 md:pb-10 lg:self-center lg:py-10 lg:pl-0">
+              <div className="rounded-[14px] bg-[#0d0c0b] p-1.5 ring-2 ring-[#857d74] sm:rounded-[20px] sm:p-2.5">
                 <Image
                   src="/images/card-advisor-client.webp"
                   alt="A client's page as their advisor sees it: value, invested, profit and return, the note that it is a read-only copy, their performance since inception and the month so far"
                   width={1500}
                   height={1241}
-                  className="aspect-[1500/1228] w-full rounded-[12px] object-cover object-top"
+                  className="aspect-[1500/1228] w-full rounded-[8px] sm:rounded-[10px] object-cover object-top"
                 />
               </div>
             </div>
@@ -374,8 +375,8 @@ export function Foresight() {
         </dl>
       </div>
       <div className="relative mx-auto w-full max-w-[470px] pb-[16%]">
-        <Phone image="phone-strategy" alt="A new strategy in the app on a phone: ready-made mixes to pick from, the balanced 60/40 chosen, and the button that runs its backtest" className="w-[54%]" />
-        <Phone image="phone-compare" alt="Three strategies compared in the app on a phone: their cumulative return on one chart, then what each is worth and what went into it" className="absolute right-0 top-[10%] w-[54%]" />
+        <Phone image="phone-strategy" alt="A new strategy in the app on a phone: ready-made mixes to pick from, the balanced 60/40 chosen, and the button that runs its backtest" className="w-[48%]" />
+        <Phone image="phone-compare" alt="Three strategies compared in the app on a phone: their cumulative return on one chart, then what each is worth and what went into it" className="absolute right-0 top-[10%] w-[48%]" />
       </div>
     </section>
   );

@@ -77,7 +77,7 @@ export function Showcase() {
                   fetchPriority={i === 0 ? "high" : "low"}
                   className="h-auto w-full rounded-[clamp(6px,1vw,14px)] shadow-[0_40px_80px_-32px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
                 />
-                <div className="absolute bottom-0 right-0 w-[25%] rounded-[clamp(14px,3.6vw,40px)] bg-[#0d0c0b] p-[clamp(3px,0.75vw,8px)] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10">
+                <div className="absolute bottom-0 right-0 w-[25%] rounded-[clamp(14px,3.6vw,40px)] bg-[#0d0c0b] p-[clamp(3px,0.75vw,8px)] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ring-1 ring-[#857d74] sm:ring-2">
                   <Image
                     src={`/images/phone-${t.id}.webp`}
                     alt={`${t.label} in Videres on a phone`}
