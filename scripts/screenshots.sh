@@ -34,14 +34,15 @@ for tab in net-worth investments assets spending real-estate journal news; do
 done
 picture phone-strategy phone-strategy 600
 picture phone-compare phone-compare 600
-picture card-investments phone-performance 780 26 490 728 900
-picture card-spending phone-budgets 780 26 212 728 1000
-picture card-real-estate phone-property 780 26 500 728 1000
-picture card-policy phone-policy 780 26 660 728 1000
+# The phone's cards: its whole width but for its outline, so their shadows are never cut.
+picture card-investments phone-performance 780 4 490 772 900
+picture card-spending phone-budgets 780 4 212 772 1000
+picture card-real-estate phone-property 780 4 500 772 1000
+picture card-policy phone-policy 780 4 660 772 1000
 picture card-net-worth desktop-net-worth 1500 640 858 2146 942
 picture card-assistant desktop-assistant 1200 1510 456 1264 1100
-picture card-advisor-profile phone-advisor-profile 780 26 270 728 1000
-picture card-advisor-requests phone-advisor-requests 780 26 520 728 1000
-picture card-advisor-clients phone-advisor-clients 780 26 660 728 1000
+picture card-advisor-profile phone-advisor-profile 780 4 270 772 1000
+picture card-advisor-requests phone-advisor-requests 780 4 520 772 1000
+picture card-advisor-clients phone-advisor-clients 780 4 660 772 1000
 picture card-advisor-client desktop-advisor-client 1500 584 176 2256 1866
 du -h "$out"/*.webp

@@ -22,7 +22,7 @@ const WORLDS = [
       "Strategies to backtest, adopt and follow for drift",
     ],
     image: "card-investments",
-    height: 964,
+    height: 909,
     glow: "#2F6FDB",
   },
   {
@@ -35,7 +35,7 @@ const WORLDS = [
       "Rules that tell you when something needs a look",
     ],
     image: "card-spending",
-    height: 1071,
+    height: 1010,
     glow: "#C49A3C",
   },
   {
@@ -48,7 +48,7 @@ const WORLDS = [
       "The official OMI price ranges for its zone",
     ],
     image: "card-real-estate",
-    height: 1071,
+    height: 1010,
     glow: "#B4532A",
   },
 ];
@@ -70,7 +70,7 @@ function Stage({ image, height, alt, glow, className = "", width = "max-w-[360px
       style={{ backgroundImage: `radial-gradient(ellipse 80% 90% at 100% 0%, ${glow}99, transparent)` }}
     >
       <div className={`mx-auto h-full ${width} rounded-t-[40px] bg-[#0d0c0b] px-2 pt-2 shadow-[0_0_60px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/15`}>
-        <div className="h-full overflow-hidden rounded-t-[32px] bg-[#F6F5EE] px-2.5 pt-2.5">
+        <div className="h-full overflow-hidden rounded-t-[32px] bg-[#F6F5EE] pt-2.5">
           <Image src={`/images/${image}.webp`} alt={alt} width={780} height={height} className="h-auto w-full" />
         </div>
       </div>
@@ -98,8 +98,9 @@ export function Worlds() {
         ))}
       </div>
 
-      <article className="mt-16 grid items-center gap-8 rounded-[24px] border border-line bg-white p-7 md:mt-24 md:p-10 lg:grid-cols-[4fr_7fr] lg:gap-14">
-        <div>
+      {/* The picture's own ground, and the picture run off the bottom: no edge of it shows. */}
+      <article className="mt-16 grid items-center gap-8 overflow-hidden rounded-[24px] border border-line bg-[#F6F5EE] px-7 pt-7 md:mt-24 md:px-10 md:pt-10 lg:grid-cols-[4fr_7fr] lg:gap-14">
+        <div className="lg:pb-10">
           <p className="text-[15px] font-semibold text-gold-dark">Added up</p>
           <h3 className="mt-2 font-display text-[30px] font-bold leading-tight tracking-[-0.02em]">One net worth</h3>
           <p className="mt-3 text-[17px] leading-relaxed text-ink-soft">
@@ -107,7 +108,7 @@ export function Worlds() {
             month since you started.
           </p>
         </div>
-        <Image src="/images/card-net-worth.webp" alt="The net worth in the app, split between portfolios, cash and real estate" width={1500} height={658} className="h-auto w-full" />
+        <Image src="/images/card-net-worth.webp" alt="The net worth in the app, split between portfolios, cash and real estate" width={1500} height={658} className="aspect-[1500/638] w-full self-end object-cover object-top" />
       </article>
     </section>
   );
@@ -180,7 +181,7 @@ export function Advisors() {
               An advisor shows their number on Italy&apos;s OCF register, for you to check on the register itself.
             </p>
           </div>
-          <Stage image="card-policy" height={1071} alt="An Investment Policy in the app: its purpose, goals and target return" glow="#C49A3C" className="h-[380px] lg:h-[580px] lg:self-center" width="max-w-[410px]" />
+          <Stage image="card-policy" height={1010} alt="An Investment Policy in the app: its purpose, goals and target return" glow="#C49A3C" className="h-[380px] lg:h-[580px] lg:self-center" width="max-w-[410px]" />
         </div>
 
         <div className="mt-16 border-t border-line pt-14 md:mt-24 md:pt-20">
@@ -194,7 +195,7 @@ export function Advisors() {
           <ul className="mt-12 grid gap-10 lg:grid-cols-3 lg:gap-8">
             {PRACTICE.map((p) => (
               <li key={p.title} className="grid items-center gap-6 sm:grid-cols-2 lg:block">
-                <Stage image={p.image} height={1071} alt={p.alt} glow={p.glow} className="h-[340px] lg:h-[400px]" />
+                <Stage image={p.image} height={1010} alt={p.alt} glow={p.glow} className="h-[340px] lg:h-[400px]" />
                 <div className="lg:mt-6">
                   <h4 className="text-[19px] font-semibold">{p.title}</h4>
                   <p className="mt-2 text-[16px] leading-relaxed text-ink-soft">{p.text}</p>
@@ -222,13 +223,15 @@ export function Advisors() {
               />
             </div>
             <div className="overflow-hidden pb-7 pl-7 sm:px-7 md:px-10 md:pb-10 lg:self-center lg:py-10 lg:pl-0">
-              <Image
-                src="/images/card-advisor-client.webp"
-                alt="A client's page as their advisor sees it: value, invested, profit and return, the note that it is a read-only copy, their performance since inception and the month so far"
-                width={1500}
-                height={1241}
-                className="h-auto w-[165%] max-w-none rounded-l-[14px] sm:w-full sm:rounded-[14px]"
-              />
+              <div className="w-[165%] rounded-[20px] bg-[#0d0c0b] p-2 ring-1 ring-white/15 sm:w-full">
+                <Image
+                  src="/images/card-advisor-client.webp"
+                  alt="A client's page as their advisor sees it: value, invested, profit and return, the note that it is a read-only copy, their performance since inception and the month so far"
+                  width={1500}
+                  height={1241}
+                  className="aspect-[1500/1228] w-full rounded-[12px] object-cover object-top"
+                />
+              </div>
             </div>
           </article>
 
